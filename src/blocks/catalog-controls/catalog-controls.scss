@@ -1,0 +1,52 @@
+.catalog-controls {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.2fr) repeat(2, minmax(180px, 0.8fr)) auto;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background-color: rgba(255, 250, 245, 0.72);
+
+  &__field {
+    display: grid;
+    gap: 8px;
+  }
+
+  &__label {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  &__input,
+  &__select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: #fffaf5;
+    color: var(--color-text);
+  }
+
+  &__reset {
+    align-self: end;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: transparent;
+    color: var(--color-text);
+  }
+}
+
+@media (width <= 900px) {
+  .catalog-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width <= 560px) {
+  .catalog-controls {
+    grid-template-columns: 1fr;
+  }
+}

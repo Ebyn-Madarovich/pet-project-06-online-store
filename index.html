@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noir Essence</title>
+</head>
+
+<body class="page">
+  <div class="page__content">
+    <header class="header">
+      <a class="header__logo" href="#">Noir Essence</a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__link" href="#catalog">Каталог</a>
+        <a class="header__link" href="#about">О бренде</a>
+        <a class="header__link" href="#contacts">Контакты</a>
+      </nav>
+
+      <button class="header__cart-button" type="button">
+        Корзина
+        <span class="header__cart-count">0</span>
+      </button>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Парфюмерный бутик</p>
+          <h1 class="hero__title">Ароматы, которые остаются в памяти</h1>
+          <p class="hero__text">
+            Соберите свою коллекцию нишевых ароматов: древесных, свежих,
+            пряных и гурманских.
+          </p>
+          <a class="hero__button" href="#catalog">Смотреть каталог</a>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__bottle"></div>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog">
+        <div class="catalog__header">
+          <div>
+            <p class="catalog__eyebrow">Коллекция</p>
+            <h2 class="catalog__title">Каталог ароматов</h2>
+          </div>
+
+          <p class="catalog__description">
+            Здесь позже появятся поиск, фильтры, сортировка, избранное и
+            корзина.
+          </p>
+        </div>
+
+        <form class="catalog-controls" name="catalog-controls">
+          <label class="catalog-controls__field">
+            <span class="catalog-controls__label">Поиск</span>
+            <input class="catalog-controls__input" type="search" name="search" placeholder="Название, бренд или нота" />
+          </label>
+
+          <label class="catalog-controls__field">
+            <span class="catalog-controls__label">Семейство</span>
+            <select class="catalog-controls__select" name="family">
+              <option value="">Все ароматы</option>
+              <option value="woody">Древесные</option>
+              <option value="fresh">Свежие</option>
+              <option value="floral">Цветочные</option>
+              <option value="spicy">Пряные</option>
+              <option value="gourmand">Гурманские</option>
+            </select>
+          </label>
+
+          <label class="catalog-controls__field">
+            <span class="catalog-controls__label">Сортировка</span>
+            <select class="catalog-controls__select" name="sort">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Цена по возрастанию</option>
+              <option value="price-desc">Цена по убыванию</option>
+              <option value="rating-desc">Сначала популярные</option>
+              <option value="name-asc">Название А–Я</option>
+            </select>
+          </label>
+
+          <button class="catalog-controls__reset" type="reset">
+            Сбросить
+          </button>
+        </form>
+
+        <div class="products" data-products>
+          <!-- Карточки товаров позже отрендерим через JS -->
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <h2 class="about__title">О бренде</h2>
+        <p class="about__text">
+          Noir Essence — учебный проект интернет-магазина духов на ванильном
+          JavaScript.
+        </p>
+      </section>
+    </main>
+
+    <aside class="cart" aria-label="Корзина">
+      <div class="cart__header">
+        <h2 class="cart__title">Корзина</h2>
+
+        <button class="cart__close-button" type="button" data-action="close-cart">
+          Закрыть
+        </button>
+      </div>
+
+      <div class="cart__items" data-cart-items>
+        <!-- Товары корзины появятся здесь через JS -->
+      </div>
+
+      <div class="cart__footer">
+        <div class="cart__total-row">
+          <span class="cart__total-label">Итого</span>
+          <span class="cart__total-value" data-cart-total>0 ₽</span>
+        </div>
+
+        <button class="cart__checkout-button" type="button">
+          Оформить заказ
+        </button>
+      </div>
+    </aside>
+
+    <div class="cart-overlay" data-cart-overlay></div>
+
+    <footer class="footer" id="contacts">
+      <p class="footer__text">© 2026 Noir Essence</p>
+    </footer>
+  </div>
+
+  <template id="product-card-template">
+    <article class="product-card">
+      <div class="product-card__image-wrapper">
+        <div class="product-card__image-placeholder" data-name="image"></div>
+      </div>
+
+      <div class="product-card__meta">
+        <span data-name="brand"></span>
+        <span>
+          <span data-name="volume"></span>
+          мл
+        </span>
+      </div>
+
+      <h3 class="product-card__title" data-name="name"></h3>
+
+      <p class="product-card__description" data-name="description"></p>
+
+      <div class="product-card__meta">
+        <span data-name="family"></span>
+        <span>
+          ★
+          <span data-name="rating"></span>
+        </span>
+      </div>
+
+      <div class="product-card__footer">
+        <span class="product-card__price" data-name="price"></span>
+
+        <div class="product-card__actions">
+          <button class="product-card__button product-card__button_secondary" type="button" data-name="detailsButton"
+            data-action="open-product">
+            Подробнее
+          </button>
+
+          <button class="product-card__button" type="button" data-name="cartButton" data-action="add-to-cart">
+            В корзину
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="cart-item-template">
+    <article class="cart-item">
+      <div class="cart-item__main">
+        <h3 class="cart-item__title" data-name="name"></h3>
+        <p class="cart-item__brand" data-name="brand"></p>
+        <p class="cart-item__price" data-name="price"></p>
+      </div>
+
+      <div class="cart-item__controls">
+        <button class="cart-item__button" type="button" data-name="decreaseButton" data-action="decrease-cart-item">
+          −
+        </button>
+
+        <span class="cart-item__quantity" data-name="quantity"></span>
+
+        <button class="cart-item__button" type="button" data-name="increaseButton" data-action="increase-cart-item">
+          +
+        </button>
+      </div>
+
+      <div class="cart-item__summary">
+        <span class="cart-item__total" data-name="total"></span>
+
+        <button class="cart-item__remove-button" type="button" data-name="removeButton" data-action="remove-cart-item">
+          Удалить
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

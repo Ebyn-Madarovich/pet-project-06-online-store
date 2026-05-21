@@ -1,0 +1,10 @@
+.footer {
+  margin-top: 96px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+
+  &__text {
+    color: var(--color-muted);
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,18 @@
+.about {
+  padding: 48px;
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface-dark);
+  color: #fffaf5;
+
+  &__title {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 52px);
+  }
+
+  &__text {
+    max-width: 640px;
+    margin-top: 18px;
+    color: rgba(255, 250, 245, 0.72);
+    line-height: 1.7;
+  }
+}

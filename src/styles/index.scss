@@ -1,0 +1,17 @@
+@use './abstract/variables';
+
+@use './base/reset';
+@use './base/global';
+
+@use '../blocks/page/page';
+@use '../blocks/header/header';
+@use '../blocks/hero/hero';
+@use '../blocks/catalog/catalog';
+@use '../blocks/catalog-controls/catalog-controls';
+@use '../blocks/products/products';
+@use '../blocks/product-card/product-card';
+@use '../blocks/about/about';
+@use '../blocks/footer/footer';
+@use '../blocks/cart/cart';
+@use '../blocks/cart-item/cart-item';
+@use '../blocks/cart-overlay/cart-overlay';
