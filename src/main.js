@@ -3,13 +3,15 @@ import './styles/index.scss';
 import { products } from './data/products.js';
 
 import { cloneTemplate } from './utils/cloneTemplate.js'
+import { processFormData } from './utils/processFormData.js'
+
+import { saveCart, loadCart } from './utils/storage.js';
 
 console.log('Noir Essence project started');
 console.table(products);
 
-const cart = [];
+const cart = loadCart();
 console.log("Корзина Cart", cart)
-
 
 //  КАРТОЧКИ ТОВАРОВ  //
 const cardContainer = document.querySelector('[data-products]') 
@@ -20,9 +22,14 @@ const cartOverlay = document.querySelector(".cart-overlay")
 const cartItemsContainer = document.querySelector('[data-cart-items]')
 
 const cartTotalCost = document.querySelector('[data-cart-total]')
+const cartMessage = document.querySelector(".cart__message")
 
 const cartOpenButton = document.querySelector('.header__cart-button')
 const cartCloseButton = document.querySelector('.cart__close-button')
+
+//  ФОРМЫ  //
+const catalogControls = document.querySelector('.catalog-controls');
+const searchInput = document.querySelector("[name='search']")
 
 
 // ---- CREATE BY TEMPLATE ---- //
@@ -78,6 +85,12 @@ function renderProducts(products) {
 // -- cart -- //
 function renderCart(products, cart) {
     cartItemsContainer.replaceChildren();
+    cartMessage.textContent = "";
+    if (cart.length === 0) {
+        cartMessage.textContent = "Корзина пуста";
+        cartTotalCost.textContent = `0 ₽`;
+        return;
+    }
     let total = 0;
     cart.forEach(item => {
         const product = products.find(product => product.id === item.productId);
@@ -129,6 +142,19 @@ function cartItemRemove (productId) {
     cart.splice(index, 1);
 }
 
+// -- state -- //
+
+function collectState() {
+  const state = processFormData(new FormData(catalogControls));
+
+  return {
+    ...state,
+  };
+}
+
+
+
+
 
 // ==== СОБЫТИЯ ==== //
 
@@ -147,6 +173,7 @@ cardContainer.addEventListener("click", (e) => {
     } else if (action === "add-to-cart") {
         addToCart(productId);
         updateHeaderCartCount();
+        saveCart(cart)
         renderCart(products, cart);
         openCart()
     }
@@ -176,6 +203,7 @@ cartItemsContainer.addEventListener("click", (e) => {
             cartItemRemove (productId)
             break;
     }
+    saveCart(cart)
     renderCart(products, cart)
     updateHeaderCartCount();
 })
@@ -194,4 +222,47 @@ cartOverlay.addEventListener("click", () => {
     closeCart()
 })
 
+
+//  Форомы  //
+// searchInput.addEventListener("input", (e) => {
+//     const searchValue = e.target.value.trim().toLowerCase()
+//     const filteredProducts = products.filter(item => {
+//         const nameMatch = item.name.toLowerCase().includes(searchValue)
+//         const brandMatch = item.brand.toLowerCase().includes(searchValue)
+//         const notesMatch = item.notes.some(note => {
+//             return note.toLowerCase().includes(searchValue)
+//         })
+//         return nameMatch || brandMatch || notesMatch;
+//     })
+//     renderProducts(filteredProducts)
+// })
+
+
+
+
 renderProducts(products)
+renderCart(products, cart)
+updateHeaderCartCount()
+
+
+
+
+catalogControls.addEventListener("input", (e) => {
+    e.preventDefault();
+    const stateControls = collectState()  // {search: '', family: '', sort: ''}
+    console.log("stateControls", stateControls)
+
+    const searchValue = stateControls.search.trim().toLowerCase()
+    const filteredProducts = products.filter(item => {
+        const nameMatch = item.name.toLowerCase().includes(searchValue)
+        const brandMatch = item.brand.toLowerCase().includes(searchValue)
+        const notesMatch = item.notes.some(note => {
+            return note.toLowerCase().includes(searchValue)
+        })
+        return nameMatch || brandMatch || notesMatch;
+    })
+    renderProducts(filteredProducts)
+})
+
+
+
