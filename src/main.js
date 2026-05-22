@@ -152,6 +152,56 @@ function collectState() {
   };
 }
 
+// -- catalog -- //
+
+function updateCatalog() {
+    const stateControls = collectState()  // {search: '', family: '', sort: ''}
+    console.log("stateControls", stateControls)
+    let result = products;
+
+    if(stateControls.search) {
+        const searchValue = stateControls.search.trim().toLowerCase()
+        result = result.filter(item => {
+            const nameMatch = item.name.toLowerCase().includes(searchValue)
+            const brandMatch = item.brand.toLowerCase().includes(searchValue)
+            const notesMatch = item.notes.some(note => {
+                return note.toLowerCase().includes(searchValue)
+            })
+            return nameMatch || brandMatch || notesMatch;
+        })   
+    }
+    if(stateControls.family) {
+        const familyValue = stateControls.family.trim().toLowerCase()
+        result = result.filter(item => {
+            return item.family.toLowerCase().includes(familyValue)
+        })
+    }
+    if(stateControls.sort) {
+        const sortValue = stateControls.sort.trim().toLowerCase()
+        switch(sortValue) {
+            case("default"):
+            default:
+                break;
+            case("price-asc"):
+                result = result.toSorted((a, b) => a.price - b.price)
+                break;
+            case("price-desc"):
+                result = result.toSorted((a, b) => b.price - a.price)
+                break;
+            case("rating-desc"):
+                result = result.toSorted((a, b) => b.rating - a.rating)
+                break;
+            case("name-asc"):
+                result = result.toSorted((a, b) => a.name.localeCompare(b.name));
+                break;
+        }
+    }
+
+    renderProducts(result)
+}
+
+
+
 
 
 
@@ -222,22 +272,14 @@ cartOverlay.addEventListener("click", () => {
     closeCart()
 })
 
+// Фильтры //
+catalogControls.addEventListener("input", () => {
+    updateCatalog()   
+})
 
-//  Форомы  //
-// searchInput.addEventListener("input", (e) => {
-//     const searchValue = e.target.value.trim().toLowerCase()
-//     const filteredProducts = products.filter(item => {
-//         const nameMatch = item.name.toLowerCase().includes(searchValue)
-//         const brandMatch = item.brand.toLowerCase().includes(searchValue)
-//         const notesMatch = item.notes.some(note => {
-//             return note.toLowerCase().includes(searchValue)
-//         })
-//         return nameMatch || brandMatch || notesMatch;
-//     })
-//     renderProducts(filteredProducts)
-// })
-
-
+catalogControls.addEventListener("change", () => {
+    updateCatalog()   
+})
 
 
 renderProducts(products)
@@ -247,22 +289,7 @@ updateHeaderCartCount()
 
 
 
-catalogControls.addEventListener("input", (e) => {
-    e.preventDefault();
-    const stateControls = collectState()  // {search: '', family: '', sort: ''}
-    console.log("stateControls", stateControls)
 
-    const searchValue = stateControls.search.trim().toLowerCase()
-    const filteredProducts = products.filter(item => {
-        const nameMatch = item.name.toLowerCase().includes(searchValue)
-        const brandMatch = item.brand.toLowerCase().includes(searchValue)
-        const notesMatch = item.notes.some(note => {
-            return note.toLowerCase().includes(searchValue)
-        })
-        return nameMatch || brandMatch || notesMatch;
-    })
-    renderProducts(filteredProducts)
-})
 
 
 
