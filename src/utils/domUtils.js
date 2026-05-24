@@ -25,3 +25,25 @@ export function cloneTemplate(templateId) {
     elements,
   };
 }
+
+
+export function initContainer(containerSelector) {
+  const container = document.querySelector(containerSelector);
+
+  if (!container) {
+    throw new Error(`Container "${containerSelector}" not found`);
+  }
+
+  const elements = Array.from(container.querySelectorAll('[data-name]')).reduce(
+    (acc, element) => {
+      acc[element.dataset.name] = element;
+      return acc;
+    },
+    {},
+  );
+
+  return {
+    container,
+    elements,
+  };
+}

@@ -71,6 +71,13 @@
     color: #fffaf5;
     font-size: 14px;
 
+      &:disabled {
+        background-color: #9b928c;
+        color: #fffaf5;
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+
     &_secondary {
       border: 1px solid var(--color-border);
       background-color: transparent;

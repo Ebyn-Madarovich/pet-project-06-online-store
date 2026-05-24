@@ -91,6 +91,13 @@
         <div class="products" data-products>
           <!-- Карточки товаров позже отрендерим через JS -->
         </div>
+
+        <div class="catalog__empty" data-catalog-empty hidden>
+          <p class="catalog__empty-title">Ничего не найдено</p>
+          <p class="catalog__empty-text">
+            Попробуйте изменить поиск, фильтр или сортировку.
+          </p>
+        </div>
       </section>
 
       <section class="about" id="about">
@@ -130,6 +137,50 @@
     </aside>
 
     <div class="cart-overlay" data-cart-overlay></div>
+
+    <div class="product-modal" data-product-modal hidden>
+      <div class="product-modal__overlay" data-name="overlay" data-action="close-product-modal"></div>
+
+      <article class="product-modal__content">
+        <button class="product-modal__close-button" type="button" data-name="closeButton"
+          data-action="close-product-modal">
+          Закрыть
+        </button>
+
+        <div class="product-modal__image-wrapper">
+          <div class="product-modal__image-placeholder" data-name="image"></div>
+        </div>
+
+        <div class="product-modal__info">
+          <p class="product-modal__brand" data-name="brand"></p>
+          <h2 class="product-modal__title" data-name="name"></h2>
+          <p class="product-modal__description" data-name="description"></p>
+
+          <ul class="product-modal__notes" data-name="notes"></ul>
+
+          <div class="product-modal__meta">
+            <span data-name="family"></span>
+            <span>
+              ★
+              <span data-name="rating"></span>
+            </span>
+            <span>
+              <span data-name="volume"></span>
+              мл
+            </span>
+          </div>
+
+          <div class="product-modal__footer">
+            <span class="product-modal__price" data-name="price"></span>
+
+            <button class="product-modal__cart-button" type="button" data-name="cartButton"
+              data-action="add-to-cart-from-modal">
+              В корзину
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
 
     <footer class="footer" id="contacts">
       <p class="footer__text">© 2026 Noir Essence</p>
@@ -208,6 +259,8 @@
       </div>
     </article>
   </template>
+
+
 
   <script type="module" src="/src/main.js"></script>
 </body>

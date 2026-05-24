@@ -1,4 +1,4 @@
-export const products = [
+export const dataset = [
   {
     id: 1,
     name: 'Amber Dusk',

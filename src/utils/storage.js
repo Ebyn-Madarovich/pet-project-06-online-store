@@ -1,6 +1,8 @@
-import { products } from "../data/products";
+import { dataset } from '../data/products.js';
 
 export const CART_STORAGE_KEY = "noir-essence-cart";
+
+const products = dataset;
 
 export function saveCart(cart) {
     const cartString = JSON.stringify(cart);

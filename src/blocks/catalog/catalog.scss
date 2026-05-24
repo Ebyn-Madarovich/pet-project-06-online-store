@@ -30,6 +30,29 @@
     color: var(--color-muted);
     line-height: 1.6;
   }
+
+  &__empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 220px;
+  padding: 32px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-medium);
+  background-color: rgba(255, 250, 245, 0.6);
+  text-align: center;
+  }
+
+  &__empty-title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+  }
+
+  &__empty-text {
+    max-width: 360px;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
 }
 
 @media (width <= 760px) {

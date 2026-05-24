@@ -1,17 +1,23 @@
 import './styles/index.scss';
 
-import { products } from './data/products.js';
+import { dataset } from './data/products.js';
 
-import { cloneTemplate } from './utils/cloneTemplate.js'
+import { cloneTemplate, initContainer } from './utils/domUtils.js'
 import { processFormData } from './utils/processFormData.js'
 
 import { saveCart, loadCart } from './utils/storage.js';
 
-console.log('Noir Essence project started');
-console.table(products);
+// ====================================/
 
+console.log('Noir Essence project started');
+
+// ====================================/
+const products = dataset;
 const cart = loadCart();
 console.log("Корзина Cart", cart)
+console.table(products);
+// ====================================/
+
 
 //  КАРТОЧКИ ТОВАРОВ  //
 const cardContainer = document.querySelector('[data-products]') 
@@ -27,9 +33,72 @@ const cartMessage = document.querySelector(".cart__message")
 const cartOpenButton = document.querySelector('.header__cart-button')
 const cartCloseButton = document.querySelector('.cart__close-button')
 
-//  ФОРМЫ  //
+//  ФОРМЫ-КАТАЛОГ  //
 const catalogControls = document.querySelector('.catalog-controls');
-const searchInput = document.querySelector("[name='search']")
+const catalogEmptyMessage = document.querySelector("[data-catalog-empty]");
+
+//  МОДАЛЬНОЕ ОКНО  //
+const productModal = initContainer("[data-product-modal]");
+console.log(productModal)
+
+function openProductModal(product) {
+    productModal.container.hidden = false
+
+    productModal.elements.brand.textContent = product.brand
+    productModal.elements.description.textContent = product.description
+    productModal.elements.family.textContent = product.family
+    productModal.elements.image.textContent = product.image
+    productModal.elements.name.textContent = product.name
+    productModal.elements.price.textContent = `${product.price} ₽`
+    productModal.elements.rating.textContent = product.rating
+    productModal.elements.volume.textContent = product.volume
+
+    productModal.elements.notes.replaceChildren()
+    product.notes.forEach(note => {
+        const noteLi = document.createElement("li")
+        noteLi.textContent = note
+        productModal.elements.notes.append(noteLi)
+    })
+
+    productModal.elements.closeButton.dataset.id = product.id;
+    productModal.elements.cartButton.dataset.id = product.id;
+    
+    checkIsAvailable(productModal, product)
+}
+
+function  closeProductModal() {
+    productModal.container.hidden = true
+}
+
+productModal.container.addEventListener("click", (e) => {
+    const targetButton = e.target.closest("[data-action]")
+    if(!targetButton) return;
+
+    const productId = +targetButton.dataset.id;
+
+    const action = targetButton.dataset.action;
+
+    const product = products.find(product => {
+        return product.id === productId;
+    })
+
+    switch(action) {
+        case("close-product-modal"):
+            closeProductModal()
+            break;
+        case("add-to-cart-from-modal"):
+            if(!product.isAvailable) {
+                return
+            }
+            addToCart(productId);
+            updateHeaderCartCount();
+            saveCart(cart)
+            renderCart(products, cart);
+            closeProductModal()
+            openCart()
+            break;
+    }
+})
 
 
 // ---- CREATE BY TEMPLATE ---- //
@@ -41,7 +110,8 @@ function createProductCard(product) {
     card.elements.detailsButton.dataset.id = product.id;
     card.elements.cartButton.dataset.id = product.id;
     
-    // console.log(card);
+    checkIsAvailable(card, product)
+
     card.elements.brand.textContent = product.brand;
     card.elements.description.textContent = product.description;
     card.elements.family.textContent = product.family;
@@ -70,6 +140,7 @@ function createCartItem(product, quantity, totalPrice) {
 
     return cartItem.container;
 }
+
 
 
 // ---- RENDER ---- //
@@ -122,6 +193,7 @@ function updateHeaderCartCount() {
 }
 
 
+
 // ---- UTILS ---- //
 
 function openCart() {
@@ -142,6 +214,18 @@ function cartItemRemove (productId) {
     cart.splice(index, 1);
 }
 
+function checkIsAvailable(item, product) {
+    const isAvailable = product.isAvailable
+
+    item.elements.cartButton.disabled = !isAvailable
+    
+    if (!isAvailable) {
+        item.elements.cartButton.textContent = "Нет в наличии";
+    } else {
+        item.elements.cartButton.textContent = "В корзину";
+    }
+}
+
 // -- state -- //
 
 function collectState() {
@@ -154,9 +238,8 @@ function collectState() {
 
 // -- catalog -- //
 
-function updateCatalog() {
+function updateCatalog() { //
     const stateControls = collectState()  // {search: '', family: '', sort: ''}
-    console.log("stateControls", stateControls)
     let result = products;
 
     if(stateControls.search) {
@@ -196,13 +279,14 @@ function updateCatalog() {
                 break;
         }
     }
-
+    if(result.length === 0) {
+        catalogEmptyMessage.hidden = false
+    } else {
+        catalogEmptyMessage.hidden = true
+    }
     renderProducts(result)
+
 }
-
-
-
-
 
 
 
@@ -219,8 +303,11 @@ cardContainer.addEventListener("click", (e) => {
     })
 
     if(action === "open-product") {
-        console.log("Открыть товар", product);
+        openProductModal(product)
     } else if (action === "add-to-cart") {
+        if(!product.isAvailable) {
+            return
+        }
         addToCart(productId);
         updateHeaderCartCount();
         saveCart(cart)
@@ -280,6 +367,11 @@ catalogControls.addEventListener("input", () => {
 catalogControls.addEventListener("change", () => {
     updateCatalog()   
 })
+
+catalogControls.addEventListener("reset", () => {
+    setTimeout(updateCatalog, 0)
+})
+
 
 
 renderProducts(products)
