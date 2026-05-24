@@ -111,4 +111,4 @@ export const dataset = [
     rating: 4.3,
     popularity: 61,
   },
-];
+]

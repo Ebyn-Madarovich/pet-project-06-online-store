@@ -1,8 +1,7 @@
 body {
   min-width: 320px;
   background:
-    radial-gradient(circle at top left, rgba(139, 94, 70, 0.2), transparent 32rem),
-    var(--color-bg);
+    radial-gradient(circle at top left, rgba(139, 94, 70, 0.2), transparent 32rem), var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-main);
 }

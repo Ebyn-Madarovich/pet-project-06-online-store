@@ -13,17 +13,14 @@
     min-height: 260px;
     border-radius: 18px;
     background:
-      radial-gradient(circle at center, rgba(139, 94, 70, 0.18), transparent 60%),
-      #efe2d7;
+      radial-gradient(circle at center, rgba(139, 94, 70, 0.18), transparent 60%), #efe2d7;
   }
 
   &__image-placeholder {
     width: 92px;
     height: 160px;
     border-radius: 22px 22px 16px 16px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(139, 94, 70, 0.25)),
-      #ead7c8;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(139, 94, 70, 0.25)), #ead7c8;
     box-shadow: 0 18px 40px rgba(60, 39, 30, 0.2);
   }
 
@@ -71,12 +68,12 @@
     color: #fffaf5;
     font-size: 14px;
 
-      &:disabled {
-        background-color: #9b928c;
-        color: #fffaf5;
-        cursor: not-allowed;
-        opacity: 0.7;
-      }
+    &:disabled {
+      background-color: #9b928c;
+      color: #fffaf5;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
 
     &_secondary {
       border: 1px solid var(--color-border);
