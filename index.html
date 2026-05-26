@@ -46,13 +46,13 @@
               <h2 class="catalog__title">Каталог ароматов</h2>
             </div>
 
-            <p class="catalog__description">
+            <!-- <p class="catalog__description">
               Здесь позже появятся поиск, фильтры, сортировка, избранное и корзина.
-            </p>
+            </p> -->
           </div>
 
-          <form class="catalog-controls" name="catalog-controls">
-            <label class="catalog-controls__field">
+          <form class="catalog-controls" data-catalog-controls name="catalog-controls">
+            <label class="catalog-controls__field catalog-controls__field_search">
               <span class="catalog-controls__label">Поиск</span>
               <input
                 class="catalog-controls__input"
@@ -62,7 +62,18 @@
               />
             </label>
 
-            <label class="catalog-controls__field">
+            <label class="catalog-controls__field catalog-controls__field_brand">
+              <span class="catalog-controls__label">Бренд</span>
+              <select class="catalog-controls__select" name="brand">
+                <option value="">Все бренды</option>
+                <option value="Noir Essence">Noir Essence</option>
+                <option value="Maison Valeur">Maison Valeur</option>
+                <option value="Atelier Ombre">Atelier Ombre</option>
+                <option value="Olfactive Lab">Olfactive Lab</option>
+              </select>
+            </label>
+
+            <label class="catalog-controls__field catalog-controls__field_family">
               <span class="catalog-controls__label">Семейство</span>
               <select class="catalog-controls__select" name="family">
                 <option value="">Все ароматы</option>
@@ -74,7 +85,7 @@
               </select>
             </label>
 
-            <label class="catalog-controls__field">
+            <label class="catalog-controls__field catalog-controls__field_sort">
               <span class="catalog-controls__label">Сортировка</span>
               <select class="catalog-controls__select" name="sort">
                 <option value="default">По умолчанию</option>
@@ -85,6 +96,40 @@
               </select>
             </label>
 
+            <label class="catalog-controls__field catalog-controls__field_price">
+              <span class="catalog-controls__label">Цена</span>
+
+              <span class="catalog-controls__price-row">
+                <input
+                  class="catalog-controls__input"
+                  type="number"
+                  name="priceFrom"
+                  min="0"
+                  placeholder="от"
+                />
+
+                <input
+                  class="catalog-controls__input"
+                  type="number"
+                  name="priceTo"
+                  min="0"
+                  placeholder="до"
+                />
+              </span>
+            </label>
+
+            <div class="catalog-controls__toggles">
+              <label class="catalog-controls__toggle">
+                <input class="catalog-controls__checkbox" type="checkbox" name="onlyAvailable" />
+                <span class="catalog-controls__toggle-text">В наличии</span>
+              </label>
+
+              <label class="catalog-controls__toggle">
+                <input class="catalog-controls__checkbox" type="checkbox" name="onlyFavorites" />
+                <span class="catalog-controls__toggle-text">Избранное</span>
+              </label>
+            </div>
+
             <button class="catalog-controls__reset" type="reset">Сбросить</button>
           </form>
 
@@ -92,9 +137,19 @@
             <!-- Карточки товаров позже отрендерим через JS -->
           </div>
 
-          <div class="catalog__empty" data-catalog-empty hidden>
+          <div class="catalog__empty hidden" data-catalog-empty>
             <p class="catalog__empty-title">Ничего не найдено</p>
             <p class="catalog__empty-text">Попробуйте изменить поиск, фильтр или сортировку.</p>
+          </div>
+
+          <div class="pagination hidden" data-pagination>
+            <button class="pagination__button" type="button" data-action="prev-page">Назад</button>
+
+            <div class="pagination__pages" data-pagination-pages>
+              <!-- Кнопки страниц появятся через JS -->
+            </div>
+
+            <button class="pagination__button" type="button" data-action="next-page">Вперёд</button>
           </div>
         </section>
 
@@ -106,7 +161,7 @@
         </section>
       </main>
 
-      <aside class="cart" aria-label="Корзина">
+      <aside class="cart" data-cart aria-label="Корзина">
         <div class="cart__header">
           <h2 class="cart__title">Корзина</h2>
 
@@ -135,7 +190,7 @@
 
       <div class="cart-overlay" data-cart-overlay></div>
 
-      <div class="product-modal" data-product-modal hidden>
+      <div class="product-modal hidden" data-product-modal>
         <div
           class="product-modal__overlay"
           data-name="overlay"
@@ -227,6 +282,15 @@
 
           <div class="product-card__actions">
             <button
+              class="product-card__favorite-button"
+              type="button"
+              data-name="favoriteButton"
+              data-action="toggle-favorite"
+            >
+              ♥
+            </button>
+
+            <button
               class="product-card__button product-card__button_secondary"
               type="button"
               data-name="detailsButton"
@@ -291,6 +355,15 @@
           </button>
         </div>
       </article>
+    </template>
+
+    <template id="pagination-page-template">
+      <button
+        class="pagination__button pagination__button_page"
+        type="button"
+        data-name="pageButton"
+        data-action="set-page"
+      ></button>
     </template>
 
     <script type="module" src="/src/main.js"></script>

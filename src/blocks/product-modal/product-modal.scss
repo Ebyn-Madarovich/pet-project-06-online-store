@@ -6,10 +6,6 @@
   place-items: center;
   padding: 24px;
 
-  &[hidden] {
-    display: none;
-  }
-
   &__overlay {
     position: absolute;
     inset: 0;

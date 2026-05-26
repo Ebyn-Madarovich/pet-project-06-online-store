@@ -1,5 +1,4 @@
 @use './abstract/variables';
-
 @use './base/reset';
 @use './base/global';
 
@@ -9,6 +8,7 @@
 @use '../blocks/catalog/catalog';
 @use '../blocks/catalog-controls/catalog-controls';
 @use '../blocks/products/products';
+@use '../blocks/pagination/pagination';
 @use '../blocks/product-card/product-card';
 @use '../blocks/about/about';
 @use '../blocks/footer/footer';
@@ -16,3 +16,5 @@
 @use '../blocks/cart-item/cart-item';
 @use '../blocks/cart-overlay/cart-overlay';
 @use '../blocks/product-modal/product-modal';
+
+@use './base/utilities'; // чтобы .hidden перебивал display: grid

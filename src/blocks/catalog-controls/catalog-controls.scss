@@ -1,52 +1,146 @@
 .catalog-controls {
   display: grid;
-  grid-template-columns: minmax(240px, 1.2fr) repeat(2, minmax(180px, 0.8fr)) auto;
-  gap: 16px;
-  padding: 18px;
+  grid-template-columns:
+    minmax(260px, 1.4fr)
+    minmax(160px, 0.8fr)
+    minmax(160px, 0.8fr)
+    minmax(190px, 0.9fr);
+  grid-template-areas:
+    'search brand family sort'
+    'price price toggles reset';
+  align-items: end;
+  gap: 14px;
+  padding: 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-medium);
   background-color: rgba(255, 250, 245, 0.72);
 
   &__field {
     display: grid;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  &__field_search {
+    grid-area: search;
+  }
+
+  &__field_brand {
+    grid-area: brand;
+  }
+
+  &__field_family {
+    grid-area: family;
+  }
+
+  &__field_sort {
+    grid-area: sort;
+  }
+
+  &__field_price {
+    grid-area: price;
   }
 
   &__label {
     color: var(--color-muted);
-    font-size: 13px;
+    font-size: 12px;
   }
 
   &__input,
   &__select {
     width: 100%;
-    min-height: 48px;
-    padding: 0 14px;
+    min-height: 42px;
+    padding: 0 12px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-small);
     background-color: #fffaf5;
     color: var(--color-text);
+    font: inherit;
+  }
+
+  &__price-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  &__toggles {
+    grid-area: toggles;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: #fffaf5;
+    color: var(--color-text);
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  &__toggle-text {
+    line-height: 1;
   }
 
   &__reset {
-    align-self: end;
-    min-height: 48px;
+    grid-area: reset;
+    min-height: 42px;
     padding: 0 18px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-small);
-    background-color: transparent;
+    background-color: #fffaf5;
     color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
   }
 }
 
 @media (width <= 900px) {
   .catalog-controls {
     grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'search search'
+      'brand family'
+      'sort sort'
+      'price price'
+      'toggles reset';
   }
 }
 
 @media (width <= 560px) {
   .catalog-controls {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      'search'
+      'brand'
+      'family'
+      'sort'
+      'price'
+      'toggles'
+      'reset';
+
+    &__price-row {
+      grid-template-columns: 1fr;
+    }
+
+    &__toggles {
+      flex-wrap: wrap;
+    }
   }
 }
