@@ -15,8 +15,9 @@ console.log('Noir Essence project started');
 const products = dataset;
 const cart = loadCart();
 const favorites = loadFavorites();
-const currentPage = 1;
+let currentPage = 1;
 const itemsPerPage = 9;
+let totalPages = 1;
 console.log('Корзина Cart', cart);
 console.table(products);
 // ===================================//
@@ -30,8 +31,8 @@ const asideCart = initContainer('[data-cart]');
 const productModal = initContainer('[data-product-modal]');
 
 const catalogControls = initContainer('[data-catalog-controls]');
-const paginationContainer = initContainer('[data-pagination]');
-const paginationPagesContainer = initContainer('[data-pagination-pages]');
+const pagination = initContainer('[data-pagination]');
+const paginationPages = initContainer('[data-pagination-pages]');
 
 // -----------------------------------//
 
@@ -310,12 +311,57 @@ function updateCatalog() {
     }
   }
 
+  const totalProductCards = result.length;
+  totalPages = Math.ceil(totalProductCards / itemsPerPage);
+  if (totalPages === 0) {
+    currentPage = 1;
+  } else if (currentPage > totalPages) {
+    currentPage = totalPages;
+  }
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const productCardsRenderOnPage = result.slice(startIndex, endIndex);
+
+  renderPagination(totalPages);
+  updatePaginationControls();
+
+  if (totalPages <= 1) {
+    pagination.container.classList.add('hidden');
+  } else if (totalPages > 1) {
+    pagination.container.classList.remove('hidden');
+  }
+
   if (result.length === 0) {
     catalogEmptyMessage.classList.remove('hidden');
   } else {
     catalogEmptyMessage.classList.add('hidden');
   }
-  renderProducts(result);
+  renderProducts(productCardsRenderOnPage);
+}
+
+// -----------------------------------//
+// -- ПАГИНАЦИЯ -- //
+function renderPagination(totalPages) {
+  paginationPages.container.replaceChildren();
+
+  for (let i = 1; i < totalPages + 1; i++) {
+    const templateId = 'pagination-page-template';
+    const paginationButton = cloneTemplate(templateId);
+
+    paginationButton.elements.pageButton.textContent = i;
+    paginationButton.elements.pageButton.dataset.page = i;
+
+    if (i === currentPage) {
+      paginationButton.elements.pageButton.classList.add('pagination__button_active');
+    }
+    paginationPages.container.append(paginationButton.container);
+  }
+}
+
+function updatePaginationControls() {
+  pagination.elements.prevButton.disabled = currentPage === 1;
+  pagination.elements.nextButton.disabled = currentPage === totalPages;
 }
 
 // -----------------------------------//
@@ -416,20 +462,23 @@ productCardsContainer.addEventListener('click', (e) => {
   }
 });
 
-// Обновляет каталог при вводе текста в поиск
+// Обновляет каталог при вводе текста в поиск Формы
 catalogControls.container.addEventListener('input', () => {
+  currentPage = 1;
   updateCatalog();
 });
-// Обновляет каталог при изменении select-фильтров
+// Обновляет каталог при изменении select-фильтров Формы
 catalogControls.container.addEventListener('change', () => {
+  currentPage = 1;
   updateCatalog();
 });
-// Обновляет каталог после сброса формы
+// Обновляет каталог после сброса Формы
 catalogControls.container.addEventListener('reset', () => {
+  currentPage = 1;
   setTimeout(updateCatalog, 0);
 });
 
-// Обрабатывает клики внутри модалки: закрыть её или добавить товар в корзину
+// Обрабатывает клики внутри Модалки: закрыть её или добавить товар в корзину
 productModal.container.addEventListener('click', (e) => {
   const targetButton = e.target.closest('[data-action]');
   if (!targetButton) return;
@@ -460,6 +509,34 @@ productModal.container.addEventListener('click', (e) => {
   }
 });
 
+// Обрабатывает клики по панели Пагинации
+pagination.container.addEventListener('click', (e) => {
+  const targetButton = e.target.closest('[data-action]');
+  if (!targetButton) return;
+
+  const action = targetButton.dataset.action;
+
+  switch (action) {
+    case 'set-page':
+      const buttonPage = +targetButton.dataset.page;
+      currentPage = buttonPage;
+      updateCatalog();
+      break;
+    case 'prev-page':
+      if (currentPage > 1) {
+        --currentPage;
+        updateCatalog();
+      }
+      break;
+    case 'next-page':
+      if (currentPage < totalPages) {
+        ++currentPage;
+        updateCatalog();
+      }
+      break;
+  }
+});
+
 //  -- Кнопки --  //
 
 // Открывает боковую корзину по клику на кнопку в шапке
@@ -482,6 +559,6 @@ cartOverlay.addEventListener('click', () => {
   closeCart();
 });
 
-renderProducts(products);
 renderCart(products, cart);
 updateHeaderCartCount();
+updateCatalog();
