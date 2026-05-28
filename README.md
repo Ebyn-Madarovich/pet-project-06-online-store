@@ -12,6 +12,8 @@
 | `npm run lint:css`     | Проверка SCSS через Stylelint         |
 | `npm run lint:css:fix` | Автоисправление ошибок SCSS           |
 
+npm run export:products
+
 ---
 
 ## Конфигурация Prettier (`.prettierrc`)
@@ -83,3 +85,5 @@
 ### `main.js`
 Используется как точка входа приложения: здесь связываются данные, DOM-контейнеры, события и вынесенные модули.
 ````
+
+http://217.60.26.206/data/products.json

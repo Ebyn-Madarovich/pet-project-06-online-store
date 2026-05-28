@@ -16,7 +16,19 @@ export function createProductCard(product, favorites) {
   card.elements.brand.textContent = product.brand;
   card.elements.description.textContent = product.description;
   card.elements.family.textContent = product.family;
-  card.elements.image.textContent = product.image;
+  if (product.image) {
+    card.elements.image.src = product.image;
+    card.elements.image.alt = product.name;
+
+    card.elements.image.classList.remove('hidden');
+    card.elements.imagePlaceholder.classList.add('hidden');
+  } else {
+    card.elements.image.removeAttribute('src');
+    card.elements.image.alt = '';
+
+    card.elements.image.classList.add('hidden');
+    card.elements.imagePlaceholder.classList.remove('hidden');
+  }
   card.elements.name.textContent = product.name;
   card.elements.price.textContent = `${product.price} ₽`;
   card.elements.rating.textContent = product.rating;

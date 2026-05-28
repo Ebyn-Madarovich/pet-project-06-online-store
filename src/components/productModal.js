@@ -9,7 +9,19 @@ export function openProductModal(productModal, product) {
   productModal.elements.brand.textContent = product.brand;
   productModal.elements.description.textContent = product.description;
   productModal.elements.family.textContent = product.family;
-  productModal.elements.image.textContent = product.image;
+  if (product.image) {
+    productModal.elements.image.src = product.image;
+    productModal.elements.image.alt = product.name;
+
+    productModal.elements.image.classList.remove('hidden');
+    productModal.elements.imagePlaceholder.classList.add('hidden');
+  } else {
+    productModal.elements.image.removeAttribute('src');
+    productModal.elements.image.alt = '';
+
+    productModal.elements.image.classList.add('hidden');
+    productModal.elements.imagePlaceholder.classList.remove('hidden');
+  }
   productModal.elements.name.textContent = product.name;
   productModal.elements.price.textContent = `${product.price} ₽`;
   productModal.elements.rating.textContent = product.rating;

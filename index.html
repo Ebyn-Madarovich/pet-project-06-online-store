@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Noir Essence</title>
+    <link rel="icon" href="/icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icons/favicon-optimized.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/mobile-icon.png" />
   </head>
 
   <body class="page">
@@ -36,6 +39,15 @@
 
           <div class="hero__visual" aria-hidden="true">
             <div class="hero__bottle"></div>
+
+            <img
+              class="hero__image"
+              src="http://217.60.26.206/images/products/hero-noir-essence.png"
+              alt="Noir Essence"
+              loading="eager"
+              fetchpriority="high"
+              onerror="this.classList.add('hidden')"
+            />
           </div>
         </section>
 
@@ -224,7 +236,11 @@
           </button>
 
           <div class="product-modal__image-wrapper">
-            <div class="product-modal__image-placeholder" data-name="image"></div>
+            <div class="product-modal__image-wrapper">
+              <img class="product-modal__image hidden" data-name="image" src="" alt="" />
+
+              <div class="product-modal__image-placeholder" data-name="imagePlaceholder"></div>
+            </div>
           </div>
 
           <div class="product-modal__info">
@@ -352,7 +368,9 @@
     <template id="product-card-template">
       <article class="product-card">
         <div class="product-card__image-wrapper">
-          <div class="product-card__image-placeholder" data-name="image"></div>
+          <img class="product-card__image hidden" data-name="image" src="" alt="" loading="lazy" />
+
+          <div class="product-card__image-placeholder" data-name="imagePlaceholder"></div>
         </div>
 
         <div class="product-card__meta">

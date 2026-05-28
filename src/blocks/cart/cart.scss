@@ -9,7 +9,7 @@
   height: 100vh;
   padding: 24px;
   background-color: var(--color-surface);
-  box-shadow: -24px 0 80px rgba(30, 23, 20, 0.18);
+  box-shadow: -24px 0 80px rgb(30 23 20 / 18%);
   transform: translateX(100%);
   transition: transform 0.25s ease;
 
@@ -97,7 +97,7 @@
 
   &__clear-button:hover {
     border-color: var(--color-accent);
-    background-color: rgba(139, 94, 70, 0.08);
+    background-color: rgb(139 94 70 / 8%);
     color: var(--color-accent);
   }
 

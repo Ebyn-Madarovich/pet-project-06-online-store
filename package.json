@@ -9,14 +9,16 @@
     "preview": "vite preview",
     "format": "prettier --write '**/*.{scss,css,html,js,json}'",
     "format:check": "prettier --check '**/*.{scss,css,html,js,json}'",
-    "lint:css": "stylelint '**/*.scss'",
-    "lint:css:fix": "stylelint '**/*.scss' --fix"
+    "lint:css": "stylelint \"src/**/*.scss\"",
+    "lint:css:fix": "stylelint \"src/**/*.scss\" --fix",
+    "export:products": "node ./scripts/export-products.mjs",
+    "images:build": "node ./scripts/optimize-images.mjs"
   },
   "devDependencies": {
     "prettier": "^3.8.3",
     "sass": "^1.99.0",
+    "sharp": "^0.34.5",
     "stylelint": "^17.12.0",
-    "stylelint-config-prettier": "^9.0.5",
     "stylelint-config-standard-scss": "^17.0.0",
     "vite": "^8.0.12"
   },

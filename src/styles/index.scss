@@ -1,7 +1,7 @@
+@use './base/fonts';
 @use './abstract/variables';
 @use './base/reset';
 @use './base/global';
-
 @use '../blocks/page/page';
 @use '../blocks/header/header';
 @use '../blocks/hero/hero';
@@ -17,5 +17,4 @@
 @use '../blocks/cart-overlay/cart-overlay';
 @use '../blocks/product-modal/product-modal';
 @use '../blocks/checkout-modal/checkout-modal';
-
 @use './base/utilities'; // чтобы .hidden перебивал display: grid

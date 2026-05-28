@@ -1,6 +1,6 @@
 import './styles/index.scss';
 
-import { dataset } from './data/products.js';
+import { fetchProducts } from './api/productsApi.js';
 
 //  ВАЛИДАЦИЯ  //
 import { checkCheckout } from './validation/checkoutValidation.js';
@@ -30,7 +30,7 @@ import { saveCart, loadCart, saveFavorites, loadFavorites } from './utils/storag
 // ===================================//
 // #region  ДАННЫЕ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
 
-const products = dataset;
+const products = await fetchProducts();
 const cart = loadCart();
 const favorites = loadFavorites();
 
@@ -368,6 +368,18 @@ cartOverlay.addEventListener('click', () => {
 
 // #endregion  СОБЫТИЯ
 
-renderCart(products, cart);
-updateHeaderCartCount(cart);
-renderCatalog();
+async function initApp() {
+  try {
+    const products = await fetchProducts();
+
+    renderCart(products, cart);
+    updateHeaderCartCount(cart);
+    renderCatalog();
+  } catch (error) {
+    console.error(error);
+    catalogEmptyMessage.textContent = 'Не удалось загрузить товары. Попробуйте обновить страницу.';
+    catalogEmptyMessage.classList.remove('hidden');
+  }
+}
+
+initApp();

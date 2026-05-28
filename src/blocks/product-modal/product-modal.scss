@@ -9,7 +9,7 @@
   &__overlay {
     position: absolute;
     inset: 0;
-    background-color: rgba(30, 23, 20, 0.45);
+    background-color: rgb(30 23 20 / 45%);
   }
 
   &__content {
@@ -43,18 +43,25 @@
     display: grid;
     place-items: center;
     min-height: 360px;
-    border-radius: var(--radius-medium);
-    background:
-      radial-gradient(circle at center, rgba(139, 94, 70, 0.18), transparent 60%), #efe2d7;
+    overflow: hidden;
+    border-radius: 22px;
+    background: radial-gradient(circle at center, rgb(139 94 70 / 18%), transparent 60%), #efe2d7;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 
   &__image-placeholder {
     width: 120px;
     height: 220px;
     border-radius: 28px 28px 18px 18px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(139, 94, 70, 0.28)), #ead7c8;
-    box-shadow: 0 22px 50px rgba(60, 39, 30, 0.22);
+    background: linear-gradient(180deg, rgb(255 255 255 / 72%), rgb(139 94 70 / 28%)), #ead7c8;
+    box-shadow: 0 22px 50px rgb(60 39 30 / 22%);
   }
 
   &__info {
@@ -95,7 +102,7 @@
   &__notes li {
     padding: 8px 12px;
     border-radius: 999px;
-    background-color: rgba(139, 94, 70, 0.12);
+    background-color: rgb(139 94 70 / 12%);
     color: var(--color-accent-dark);
     font-size: 14px;
   }
