@@ -19,5 +19,8 @@
     "stylelint-config-prettier": "^9.0.5",
     "stylelint-config-standard-scss": "^17.0.0",
     "vite": "^8.0.12"
+  },
+  "dependencies": {
+    "fastest-validator": "^1.19.1"
   }
 }

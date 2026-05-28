@@ -6,6 +6,7 @@ export function processFormData(formData) {
   }, {});
 }
 
+// Собирает данные формы в обычный объект через FormData
 export function collectState(form) {
   const state = processFormData(new FormData(form));
 

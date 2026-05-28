@@ -16,5 +16,6 @@
 @use '../blocks/cart-item/cart-item';
 @use '../blocks/cart-overlay/cart-overlay';
 @use '../blocks/product-modal/product-modal';
+@use '../blocks/checkout-modal/checkout-modal';
 
 @use './base/utilities'; // чтобы .hidden перебивал display: grid

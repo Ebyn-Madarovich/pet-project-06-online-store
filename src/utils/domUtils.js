@@ -1,3 +1,4 @@
+// Клонирует template по id и собирает внутренние элементы с data-name
 export function cloneTemplate(templateId) {
   // Находим шаблон в документе по его ID
   const template = document.getElementById(templateId);
@@ -23,6 +24,7 @@ export function cloneTemplate(templateId) {
   };
 }
 
+// Находит DOM-контейнер по селектору и собирает его внутренние элементы с data-name
 export function initContainer(containerSelector) {
   const container = document.querySelector(containerSelector);
 

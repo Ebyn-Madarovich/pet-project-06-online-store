@@ -198,7 +198,9 @@
             Очистить корзину
           </button>
 
-          <button class="cart__checkout-button" type="button">Оформить заказ</button>
+          <button class="cart__checkout-button" type="button" data-action="open-checkout">
+            Оформить заказ
+          </button>
         </div>
       </aside>
 
@@ -257,6 +259,87 @@
               </button>
             </div>
           </div>
+        </article>
+      </div>
+
+      <div class="checkout-modal hidden" data-checkout-modal>
+        <div class="checkout-modal__overlay"></div>
+
+        <article class="checkout-modal__content">
+          <div class="checkout-modal__header">
+            <div>
+              <p class="checkout-modal__eyebrow">Оформление</p>
+              <h2 class="checkout-modal__title">Оформить заказ</h2>
+            </div>
+
+            <button
+              class="checkout-modal__close-button"
+              type="button"
+              data-name="closeButton"
+              data-action="close-checkout"
+            >
+              Закрыть
+            </button>
+          </div>
+
+          <form class="checkout-modal__form" data-name="form" name="checkout-form" novalidate>
+            <label class="checkout-modal__field">
+              <span class="checkout-modal__label">
+                Имя <span class="checkout-modal__required">*</span>
+              </span>
+              <input
+                class="checkout-modal__input"
+                type="text"
+                name="customerName"
+                placeholder="Ваше имя"
+                data-name="customerName"
+                aria-required="true"
+              />
+              <span class="checkout-modal__error hidden" data-name="customerNameError"></span>
+            </label>
+
+            <label class="checkout-modal__field">
+              <span class="checkout-modal__label">
+                Телефон <span class="checkout-modal__required">*</span>
+              </span>
+              <input
+                class="checkout-modal__input"
+                type="tel"
+                name="phone"
+                placeholder="+7 999 000-00-00"
+                data-name="phone"
+                aria-required="true"
+              />
+              <span class="checkout-modal__error hidden" data-name="phoneError"></span>
+            </label>
+
+            <label class="checkout-modal__field">
+              <span class="checkout-modal__label">Email</span>
+              <input
+                class="checkout-modal__input"
+                type="email"
+                name="email"
+                placeholder="example@mail.com"
+                data-name="email"
+              />
+              <span class="checkout-modal__error hidden" data-name="emailError"></span>
+            </label>
+
+            <label class="checkout-modal__field checkout-modal__field_comment">
+              <span class="checkout-modal__label">Комментарий</span>
+              <textarea
+                class="checkout-modal__textarea"
+                name="comment"
+                placeholder="Комментарий к заказу"
+                data-name="comment"
+              ></textarea>
+              <span class="checkout-modal__error hidden" data-name="commentError"></span>
+            </label>
+
+            <p class="checkout-modal__message hidden" data-name="message"></p>
+
+            <button class="checkout-modal__submit-button" type="submit">Отправить заказ</button>
+          </form>
         </article>
       </div>
 
