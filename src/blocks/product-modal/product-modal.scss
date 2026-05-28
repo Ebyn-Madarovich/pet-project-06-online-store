@@ -42,7 +42,7 @@
   &__image-wrapper {
     display: grid;
     place-items: center;
-    min-height: 360px;
+    max-height: 340px;
     overflow: hidden;
     border-radius: 22px;
     background: radial-gradient(circle at center, rgb(139 94 70 / 18%), transparent 60%), #efe2d7;

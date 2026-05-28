@@ -1,4 +1,4 @@
-const PRODUCTS_URL = 'http://217.60.26.206/data/products.json';
+const PRODUCTS_URL = '/data/products.json';
 
 export async function fetchProducts() {
   const response = await fetch(PRODUCTS_URL);

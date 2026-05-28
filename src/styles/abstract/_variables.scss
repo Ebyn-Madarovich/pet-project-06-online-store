@@ -14,5 +14,13 @@
   --radius-large: 32px;
   --radius-medium: 20px;
   --radius-small: 12px;
-  --shadow-card: 0 18px 50px rgb(60 39 30 / 12%);
+  --shadow-card: 0 18px 45px rgb(60 39 30 / 9%);
+  --shadow-card-hover: 0 26px 70px rgb(60 39 30 / 15%);
+  --shadow-panel: 0 22px 70px rgb(60 39 30 / 10%);
+  --shadow-hero: 0 36px 90px rgb(60 39 30 / 18%);
+  --gradient-page:
+    radial-gradient(circle at 18% 8%, rgb(255 250 245 / 95%) 0, transparent 34%),
+    radial-gradient(circle at 82% 18%, rgb(216 190 166 / 34%) 0, transparent 32%),
+    radial-gradient(circle at 50% 88%, rgb(139 94 70 / 10%) 0, transparent 40%),
+    linear-gradient(180deg, #f8f1ea 0%, #efe6dc 48%, #f7efe7 100%);
 }

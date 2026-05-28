@@ -1,16 +1,23 @@
 .cart {
+  --cart-gap: 24px;
+  --cart-width: min(420px, calc(100vw - 32px));
+  --cart-left: min(
+    calc((100vw + var(--container-width)) / 2 + var(--cart-gap)),
+    calc(100vw - var(--cart-width))
+  );
+
   position: fixed;
   top: 0;
-  right: 0;
+  left: var(--cart-left);
   z-index: 30;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  width: min(420px, 100%);
+  width: var(--cart-width);
   height: 100vh;
   padding: 24px;
   background-color: var(--color-surface);
   box-shadow: -24px 0 80px rgb(30 23 20 / 18%);
-  transform: translateX(100%);
+  transform: translateX(calc(100vw - var(--cart-left)));
   transition: transform 0.25s ease;
 
   &_opened {
@@ -108,5 +115,20 @@
     background-color: var(--color-surface-dark);
     color: #fffaf5;
     font-weight: 700;
+  }
+}
+
+@media (width <= 768px) {
+  .cart {
+    --cart-width: min(420px, 100vw);
+
+    right: 0;
+    left: auto;
+    width: var(--cart-width);
+    transform: translateX(100%);
+
+    &_opened {
+      transform: translateX(0);
+    }
   }
 }

@@ -71,7 +71,7 @@ export const dataset = [
   },
   {
     id: 6,
-    name: 'Pink Pepper Rain',
+    name: 'Pink Rain',
     brand: 'Olfactive Lab',
     price: 5900,
     volume: 30,

@@ -185,8 +185,20 @@ productCardsContainer.addEventListener('click', (e) => {
     case 'toggle-favorite':
       toggleFavorite(favorites, productId);
       saveFavorites(favorites);
-      renderCatalog();
+
+      const isOnlyFavoritesFilterActive = catalogControls.container.elements.onlyFavorites.checked;
+
+      if (isOnlyFavoritesFilterActive) {
+        renderCatalog();
+        return;
+      }
+
+      targetButton.classList.toggle(
+        'product-card__favorite-button_active',
+        favorites.includes(productId)
+      );
       break;
+
     case 'open-product':
       openProductModal(productModal, product);
       break;

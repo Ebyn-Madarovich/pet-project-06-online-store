@@ -52,12 +52,23 @@
     position: relative;
     display: grid;
     place-items: center;
-    min-height: 480px;
+    min-height: 100%;
     overflow: hidden;
     border-radius: var(--radius-large);
     background:
       linear-gradient(145deg, rgb(255 250 245 / 90%), rgb(139 94 70 / 22%)), var(--color-surface);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-hero);
+  }
+
+  &__visual::after {
+    content: '';
+    position: absolute;
+    inset: auto 12% -18% 12%;
+    height: 36%;
+    border-radius: 999px;
+    background: rgb(139 94 70 / 18%);
+    filter: blur(45px);
+    pointer-events: none;
   }
 
   &__bottle {
