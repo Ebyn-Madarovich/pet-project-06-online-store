@@ -42,7 +42,7 @@
 
             <img
               class="hero__image"
-              src="http://217.60.26.206/images/products/hero-noir-essence.png"
+              src="/images/products/hero-noir-essence.png"
               alt="Noir Essence"
               loading="eager"
               fetchpriority="high"
@@ -218,7 +218,7 @@
 
       <div class="cart-overlay" data-cart-overlay></div>
 
-      <div class="product-modal hidden" data-product-modal>
+      <div class="product-modal hidden" data-product-modal role="dialog" aria-modal="true">
         <div
           class="product-modal__overlay"
           data-name="overlay"
@@ -236,11 +236,8 @@
           </button>
 
           <div class="product-modal__image-wrapper">
-            <div class="product-modal__image-wrapper">
-              <img class="product-modal__image hidden" data-name="image" src="" alt="" />
-
-              <div class="product-modal__image-placeholder" data-name="imagePlaceholder"></div>
-            </div>
+            <img class="product-modal__image hidden" data-name="image" src="" alt="" />
+            <div class="product-modal__image-placeholder" data-name="imagePlaceholder"></div>
           </div>
 
           <div class="product-modal__info">
@@ -278,7 +275,7 @@
         </article>
       </div>
 
-      <div class="checkout-modal hidden" data-checkout-modal>
+      <div class="checkout-modal hidden" data-checkout-modal role="dialog" aria-modal="true">
         <div class="checkout-modal__overlay"></div>
 
         <article class="checkout-modal__content">
@@ -402,6 +399,7 @@
               type="button"
               data-name="favoriteButton"
               data-action="toggle-favorite"
+              aria-label="Добавить в избранное"
             >
               ♥
             </button>

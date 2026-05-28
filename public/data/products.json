@@ -6,13 +6,9 @@
     "price": 7200,
     "volume": 50,
     "family": "woody",
-    "notes": [
-      "amber",
-      "cedar",
-      "vanilla"
-    ],
+    "notes": ["amber", "cedar", "vanilla"],
     "description": "Тёплый древесно-амбровый аромат для вечера.",
-    "image": "http://217.60.26.206/images/products/amber-dusk.webp",
+    "image": "/images/products/amber-dusk.webp",
     "isAvailable": true,
     "rating": 4.8,
     "popularity": 94
@@ -24,13 +20,9 @@
     "price": 6400,
     "volume": 50,
     "family": "fresh",
-    "notes": [
-      "fig",
-      "green leaves",
-      "musk"
-    ],
+    "notes": ["fig", "green leaves", "musk"],
     "description": "Свежий зелёный аромат с мягкой фруктовой сладостью.",
-    "image": "http://217.60.26.206/images/products/white-fig.webp",
+    "image": "/images/products/white-fig.webp",
     "isAvailable": true,
     "rating": 4.6,
     "popularity": 81
@@ -42,13 +34,9 @@
     "price": 8100,
     "volume": 75,
     "family": "floral",
-    "notes": [
-      "rose",
-      "patchouli",
-      "black pepper"
-    ],
+    "notes": ["rose", "patchouli", "black pepper"],
     "description": "Тёмная роза с пряным акцентом и глубоким шлейфом.",
-    "image": "http://217.60.26.206/images/products/rose-noir.webp",
+    "image": "/images/products/rose-noir.webp",
     "isAvailable": true,
     "rating": 4.9,
     "popularity": 98
@@ -60,13 +48,9 @@
     "price": 7600,
     "volume": 50,
     "family": "woody",
-    "notes": [
-      "cedar",
-      "smoke",
-      "vetiver"
-    ],
+    "notes": ["cedar", "smoke", "vetiver"],
     "description": "Сухой древесный аромат с дымной, строгой базой.",
-    "image": "http://217.60.26.206/images/products/cedar-smoke.webp",
+    "image": "/images/products/cedar-smoke.webp",
     "isAvailable": false,
     "rating": 4.5,
     "popularity": 72
@@ -78,13 +62,9 @@
     "price": 6900,
     "volume": 50,
     "family": "gourmand",
-    "notes": [
-      "vanilla",
-      "tonka bean",
-      "caramel"
-    ],
+    "notes": ["vanilla", "tonka bean", "caramel"],
     "description": "Мягкая гурманская ваниль без лишней приторности.",
-    "image": "http://217.60.26.206/images/products/vanilla-ritual.webp",
+    "image": "/images/products/vanilla-ritual.webp",
     "isAvailable": true,
     "rating": 4.7,
     "popularity": 88
@@ -96,13 +76,9 @@
     "price": 5900,
     "volume": 30,
     "family": "spicy",
-    "notes": [
-      "pink pepper",
-      "bergamot",
-      "musk"
-    ],
+    "notes": ["pink pepper", "bergamot", "musk"],
     "description": "Искристый пряный аромат с прохладным цитрусовым стартом.",
-    "image": "http://217.60.26.206/images/products/pink-pepper-rain.webp",
+    "image": "/images/products/pink-pepper-rain.webp",
     "isAvailable": true,
     "rating": 4.4,
     "popularity": 67
@@ -114,13 +90,9 @@
     "price": 8400,
     "volume": 75,
     "family": "floral",
-    "notes": [
-      "iris",
-      "violet",
-      "white musk"
-    ],
+    "notes": ["iris", "violet", "white musk"],
     "description": "Пудровый ирис с чистым мускусным звучанием.",
-    "image": "http://217.60.26.206/images/products/iris-powder.webp",
+    "image": "/images/products/iris-powder.webp",
     "isAvailable": true,
     "rating": 4.8,
     "popularity": 91
@@ -132,13 +104,9 @@
     "price": 5200,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "lemon",
-      "neroli",
-      "white tea"
-    ],
+    "notes": ["lemon", "neroli", "white tea"],
     "description": "Лёгкий свежий аромат для утра и тёплой погоды.",
-    "image": "http://217.60.26.206/images/products/citrus-veil.webp",
+    "image": "/images/products/citrus-veil.webp",
     "isAvailable": false,
     "rating": 4.3,
     "popularity": 61
@@ -150,13 +118,9 @@
     "price": 9200,
     "volume": 75,
     "family": "woody",
-    "notes": [
-      "oud",
-      "saffron",
-      "leather"
-    ],
+    "notes": ["oud", "saffron", "leather"],
     "description": "Плотный древесно-кожаный аромат с тёплым шафраном.",
-    "image": "http://217.60.26.206/images/products/velvet-oud.webp",
+    "image": "/images/products/velvet-oud.webp",
     "isAvailable": true,
     "rating": 4.9,
     "popularity": 96
@@ -168,13 +132,9 @@
     "price": 5600,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "neroli",
-      "orange blossom",
-      "green tea"
-    ],
+    "notes": ["neroli", "orange blossom", "green tea"],
     "description": "Зелёный цитрусовый аромат с чистым цветочным оттенком.",
-    "image": "http://217.60.26.206/images/products/green-neroli.webp",
+    "image": "/images/products/green-neroli.webp",
     "isAvailable": true,
     "rating": 4.5,
     "popularity": 74
@@ -186,13 +146,9 @@
     "price": 7300,
     "volume": 50,
     "family": "gourmand",
-    "notes": [
-      "tonka bean",
-      "milk",
-      "almond"
-    ],
+    "notes": ["tonka bean", "milk", "almond"],
     "description": "Молочный гурманский аромат с миндальной мягкостью.",
-    "image": "http://217.60.26.206/images/products/tonka-milk.webp",
+    "image": "/images/products/tonka-milk.webp",
     "isAvailable": false,
     "rating": 4.6,
     "popularity": 83
@@ -204,13 +160,9 @@
     "price": 7900,
     "volume": 50,
     "family": "spicy",
-    "notes": [
-      "black tea",
-      "smoke",
-      "cardamom"
-    ],
+    "notes": ["black tea", "smoke", "cardamom"],
     "description": "Тёмный чай с дымком и сухой пряной глубиной.",
-    "image": "http://217.60.26.206/images/products/black-tea-smoke.webp",
+    "image": "/images/products/black-tea-smoke.webp",
     "isAvailable": true,
     "rating": 4.7,
     "popularity": 86
@@ -222,13 +174,9 @@
     "price": 6100,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "peony",
-      "lychee",
-      "white musk"
-    ],
+    "notes": ["peony", "lychee", "white musk"],
     "description": "Нежный цветочный аромат с фруктовой прозрачностью.",
-    "image": "http://217.60.26.206/images/products/peony-silk.webp",
+    "image": "/images/products/peony-silk.webp",
     "isAvailable": true,
     "rating": 4.4,
     "popularity": 69
@@ -240,13 +188,9 @@
     "price": 6700,
     "volume": 50,
     "family": "woody",
-    "notes": [
-      "vetiver",
-      "sea salt",
-      "grapefruit"
-    ],
+    "notes": ["vetiver", "sea salt", "grapefruit"],
     "description": "Сухой ветивер с морской солью и горьким цитрусом.",
-    "image": "http://217.60.26.206/images/products/salted-vetiver.webp",
+    "image": "/images/products/salted-vetiver.webp",
     "isAvailable": true,
     "rating": 4.6,
     "popularity": 79
@@ -258,13 +202,9 @@
     "price": 8800,
     "volume": 75,
     "family": "gourmand",
-    "notes": [
-      "cherry",
-      "resin",
-      "dark chocolate"
-    ],
+    "notes": ["cherry", "resin", "dark chocolate"],
     "description": "Тёмная вишня, смолы и лёгкий оттенок горького шоколада.",
-    "image": "http://217.60.26.206/images/products/cherry-resin.webp",
+    "image": "/images/products/cherry-resin.webp",
     "isAvailable": false,
     "rating": 4.8,
     "popularity": 93
@@ -276,13 +216,9 @@
     "price": 7000,
     "volume": 50,
     "family": "spicy",
-    "notes": [
-      "lavender",
-      "ash",
-      "clove"
-    ],
+    "notes": ["lavender", "ash", "clove"],
     "description": "Сухая лаванда с пепельным оттенком и гвоздикой.",
-    "image": "http://217.60.26.206/images/products/lavender-ash.webp",
+    "image": "/images/products/lavender-ash.webp",
     "isAvailable": true,
     "rating": 4.3,
     "popularity": 64
@@ -294,13 +230,9 @@
     "price": 5400,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "white musk",
-      "linen",
-      "pear"
-    ],
+    "notes": ["white musk", "linen", "pear"],
     "description": "Чистый мускусный аромат с ощущением свежего белья.",
-    "image": "http://217.60.26.206/images/products/musk-linen.webp",
+    "image": "/images/products/musk-linen.webp",
     "isAvailable": true,
     "rating": 4.2,
     "popularity": 58
@@ -312,13 +244,9 @@
     "price": 8600,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "saffron",
-      "jasmine",
-      "amber"
-    ],
+    "notes": ["saffron", "jasmine", "amber"],
     "description": "Тёплый цветочный аромат с шафраном и янтарной базой.",
-    "image": "http://217.60.26.206/images/products/saffron-bloom.webp",
+    "image": "/images/products/saffron-bloom.webp",
     "isAvailable": true,
     "rating": 4.7,
     "popularity": 89
@@ -330,11 +258,7 @@
     "price": 5000,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "bergamot",
-      "mineral notes",
-      "musk"
-    ],
+    "notes": ["bergamot", "mineral notes", "musk"],
     "description": "Минеральный бергамот с сухим чистым послевкусием.",
     "image": "",
     "isAvailable": false,
@@ -348,11 +272,7 @@
     "price": 9100,
     "volume": 75,
     "family": "woody",
-    "notes": [
-      "plum",
-      "leather",
-      "oakmoss"
-    ],
+    "notes": ["plum", "leather", "oakmoss"],
     "description": "Слива, кожа и мшистая древесная база для холодного вечера.",
     "image": "",
     "isAvailable": true,
@@ -366,11 +286,7 @@
     "price": 6600,
     "volume": 50,
     "family": "fresh",
-    "notes": [
-      "fig leaf",
-      "white tea",
-      "musk"
-    ],
+    "notes": ["fig leaf", "white tea", "musk"],
     "description": "Свежий инжирный аромат с мягким чайным оттенком.",
     "image": "",
     "isAvailable": true,
@@ -384,11 +300,7 @@
     "price": 9700,
     "volume": 75,
     "family": "woody",
-    "notes": [
-      "oud",
-      "amber",
-      "dry woods"
-    ],
+    "notes": ["oud", "amber", "dry woods"],
     "description": "Глубокий древесный аромат с тёплым амбровым шлейфом.",
     "image": "",
     "isAvailable": true,
@@ -402,11 +314,7 @@
     "price": 7800,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "jasmine",
-      "mist",
-      "sandalwood"
-    ],
+    "notes": ["jasmine", "mist", "sandalwood"],
     "description": "Мягкий жасмин в прохладной дымке с древесной базой.",
     "image": "",
     "isAvailable": true,
@@ -420,11 +328,7 @@
     "price": 6200,
     "volume": 30,
     "family": "spicy",
-    "notes": [
-      "cardamom",
-      "mint",
-      "bergamot"
-    ],
+    "notes": ["cardamom", "mint", "bergamot"],
     "description": "Прохладный пряный аромат с кардамоном и цитрусовым стартом.",
     "image": "",
     "isAvailable": false,
@@ -438,11 +342,7 @@
     "price": 7400,
     "volume": 50,
     "family": "gourmand",
-    "notes": [
-      "caramel",
-      "suede",
-      "vanilla"
-    ],
+    "notes": ["caramel", "suede", "vanilla"],
     "description": "Тёплый гурманский аромат с мягкой замшевой базой.",
     "image": "",
     "isAvailable": true,
@@ -456,11 +356,7 @@
     "price": 5700,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "sage",
-      "mineral notes",
-      "grapefruit"
-    ],
+    "notes": ["sage", "mineral notes", "grapefruit"],
     "description": "Свежий минеральный аромат с шалфеем и горьким цитрусом.",
     "image": "",
     "isAvailable": true,
@@ -474,11 +370,7 @@
     "price": 8900,
     "volume": 75,
     "family": "woody",
-    "notes": [
-      "patchouli",
-      "cacao",
-      "amber"
-    ],
+    "notes": ["patchouli", "cacao", "amber"],
     "description": "Бархатистый пачули с оттенком какао и тёплой амброй.",
     "image": "",
     "isAvailable": true,
@@ -492,11 +384,7 @@
     "price": 6800,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "orange blossom",
-      "milk",
-      "white musk"
-    ],
+    "notes": ["orange blossom", "milk", "white musk"],
     "description": "Нежный цветочно-молочный аромат с чистым мускусом.",
     "image": "",
     "isAvailable": true,
@@ -510,11 +398,7 @@
     "price": 8200,
     "volume": 50,
     "family": "woody",
-    "notes": [
-      "incense",
-      "cedar",
-      "black pepper"
-    ],
+    "notes": ["incense", "cedar", "black pepper"],
     "description": "Сухой кедр с ладаном и строгим перечным акцентом.",
     "image": "",
     "isAvailable": false,
@@ -528,11 +412,7 @@
     "price": 5100,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "lemon",
-      "white musk",
-      "green tea"
-    ],
+    "notes": ["lemon", "white musk", "green tea"],
     "description": "Чистый цитрусовый аромат с лёгким чайным послевкусием.",
     "image": "",
     "isAvailable": true,
@@ -546,11 +426,7 @@
     "price": 9400,
     "volume": 75,
     "family": "gourmand",
-    "notes": [
-      "tobacco",
-      "honey",
-      "tonka bean"
-    ],
+    "notes": ["tobacco", "honey", "tonka bean"],
     "description": "Плотный тёплый аромат с табаком, мёдом и тонкой.",
     "image": "",
     "isAvailable": true,
@@ -564,11 +440,7 @@
     "price": 6000,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "violet",
-      "rain notes",
-      "iris"
-    ],
+    "notes": ["violet", "rain notes", "iris"],
     "description": "Акварельная фиалка с влажным цветочным звучанием.",
     "image": "",
     "isAvailable": true,
@@ -582,11 +454,7 @@
     "price": 5800,
     "volume": 30,
     "family": "spicy",
-    "notes": [
-      "ginger",
-      "lime",
-      "musk"
-    ],
+    "notes": ["ginger", "lime", "musk"],
     "description": "Искристый имбирь с лаймом и чистой мускусной базой.",
     "image": "",
     "isAvailable": true,
@@ -600,11 +468,7 @@
     "price": 8500,
     "volume": 75,
     "family": "woody",
-    "notes": [
-      "sandalwood",
-      "cream",
-      "amber"
-    ],
+    "notes": ["sandalwood", "cream", "amber"],
     "description": "Кремовый сандал с мягкой амбровой теплотой.",
     "image": "",
     "isAvailable": true,
@@ -618,11 +482,7 @@
     "price": 5500,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "pear",
-      "linen",
-      "white musk"
-    ],
+    "notes": ["pear", "linen", "white musk"],
     "description": "Свежая груша и чистое бельё в лёгком дневном аромате.",
     "image": "",
     "isAvailable": false,
@@ -636,11 +496,7 @@
     "price": 8700,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "rose",
-      "saffron",
-      "amberwood"
-    ],
+    "notes": ["rose", "saffron", "amberwood"],
     "description": "Тёплая роза с шафраном и древесно-амбровой базой.",
     "image": "",
     "isAvailable": true,
@@ -654,11 +510,7 @@
     "price": 8000,
     "volume": 50,
     "family": "gourmand",
-    "notes": [
-      "cacao",
-      "dry woods",
-      "tonka bean"
-    ],
+    "notes": ["cacao", "dry woods", "tonka bean"],
     "description": "Сухое какао с древесной глубиной и мягкой тонкой.",
     "image": "",
     "isAvailable": true,
@@ -672,11 +524,7 @@
     "price": 6300,
     "volume": 50,
     "family": "fresh",
-    "notes": [
-      "iris",
-      "sea salt",
-      "bergamot"
-    ],
+    "notes": ["iris", "sea salt", "bergamot"],
     "description": "Прохладный ирис с морской солью и бергамотом.",
     "image": "",
     "isAvailable": true,
@@ -690,11 +538,7 @@
     "price": 8300,
     "volume": 50,
     "family": "spicy",
-    "notes": [
-      "clove",
-      "amber",
-      "cinnamon"
-    ],
+    "notes": ["clove", "amber", "cinnamon"],
     "description": "Пряная амбра с гвоздикой и тёплой коричной гранью.",
     "image": "",
     "isAvailable": false,
@@ -708,11 +552,7 @@
     "price": 6200,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "white musk",
-      "magnolia",
-      "peony"
-    ],
+    "notes": ["white musk", "magnolia", "peony"],
     "description": "Чистый цветочный аромат с магнолией и мягким мускусом.",
     "image": "",
     "isAvailable": true,
@@ -726,11 +566,7 @@
     "price": 7700,
     "volume": 50,
     "family": "woody",
-    "notes": [
-      "vetiver",
-      "ink",
-      "cedar"
-    ],
+    "notes": ["vetiver", "ink", "cedar"],
     "description": "Сухой ветивер с чернильным оттенком и кедровой базой.",
     "image": "",
     "isAvailable": true,
@@ -744,11 +580,7 @@
     "price": 4900,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "mint",
-      "green tea",
-      "lemon"
-    ],
+    "notes": ["mint", "green tea", "lemon"],
     "description": "Лёгкий чайно-мятный аромат для жаркой погоды.",
     "image": "",
     "isAvailable": true,
@@ -762,11 +594,7 @@
     "price": 7100,
     "volume": 50,
     "family": "gourmand",
-    "notes": [
-      "almond",
-      "smoke",
-      "vanilla"
-    ],
+    "notes": ["almond", "smoke", "vanilla"],
     "description": "Миндальная сладость с лёгким дымным оттенком.",
     "image": "",
     "isAvailable": true,
@@ -780,11 +608,7 @@
     "price": 9300,
     "volume": 75,
     "family": "woody",
-    "notes": [
-      "plum",
-      "incense",
-      "patchouli"
-    ],
+    "notes": ["plum", "incense", "patchouli"],
     "description": "Тёмная слива с ладаном и землистым пачули.",
     "image": "",
     "isAvailable": false,
@@ -798,11 +622,7 @@
     "price": 7600,
     "volume": 75,
     "family": "floral",
-    "notes": [
-      "tuberose",
-      "silk",
-      "vanilla"
-    ],
+    "notes": ["tuberose", "silk", "vanilla"],
     "description": "Гладкая тубероза с шелковистой ванильной мягкостью.",
     "image": "",
     "isAvailable": true,
@@ -816,11 +636,7 @@
     "price": 7900,
     "volume": 50,
     "family": "spicy",
-    "notes": [
-      "black pepper",
-      "cedar",
-      "oakmoss"
-    ],
+    "notes": ["black pepper", "cedar", "oakmoss"],
     "description": "Сухой пряно-древесный аромат с перечным стартом.",
     "image": "",
     "isAvailable": true,
@@ -834,11 +650,7 @@
     "price": 5600,
     "volume": 30,
     "family": "fresh",
-    "notes": [
-      "grapefruit",
-      "oakmoss",
-      "green leaves"
-    ],
+    "notes": ["grapefruit", "oakmoss", "green leaves"],
     "description": "Горький грейпфрут с зелёными листьями и мшистой базой.",
     "image": "",
     "isAvailable": true,
@@ -852,11 +664,7 @@
     "price": 9000,
     "volume": 75,
     "family": "gourmand",
-    "notes": [
-      "amber",
-      "vanilla",
-      "benzoin"
-    ],
+    "notes": ["amber", "vanilla", "benzoin"],
     "description": "Густая амбровая ваниль с бальзамическим шлейфом.",
     "image": "",
     "isAvailable": true,
@@ -870,11 +678,7 @@
     "price": 6500,
     "volume": 50,
     "family": "floral",
-    "notes": [
-      "rose",
-      "black tea",
-      "musk"
-    ],
+    "notes": ["rose", "black tea", "musk"],
     "description": "Чайная роза с мягким мускусом и лёгкой терпкостью.",
     "image": "",
     "isAvailable": true,
@@ -888,11 +692,7 @@
     "price": 7300,
     "volume": 50,
     "family": "spicy",
-    "notes": [
-      "bergamot",
-      "smoke",
-      "cardamom"
-    ],
+    "notes": ["bergamot", "smoke", "cardamom"],
     "description": "Дымный бергамот с сухим кардамоном и тёплой базой.",
     "image": "",
     "isAvailable": true,

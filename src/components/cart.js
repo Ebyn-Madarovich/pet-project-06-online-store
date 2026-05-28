@@ -20,6 +20,13 @@ export function renderCart(products, cart) {
 
   cart.forEach((item) => {
     const product = products.find((product) => product.id === item.productId);
+
+    // Если товар был удалён из данных, но остался в localStorage,
+    // пропускаем его, чтобы корзина не падала
+    if (!product) {
+      return;
+    }
+
     const price = product.price * item.quantity;
 
     total += price;

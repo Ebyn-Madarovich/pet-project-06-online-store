@@ -13,7 +13,8 @@ export function loadCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return parsed;
+
+    return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
     console.warn('CART storage corrupted', e);
     return [];
@@ -32,7 +33,8 @@ export function loadFavorites() {
   try {
     const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return parsed;
+
+    return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
     console.warn('FAVORITES storage corrupted', e);
     return [];

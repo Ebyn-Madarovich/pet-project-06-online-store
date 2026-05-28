@@ -29,8 +29,7 @@ import { saveCart, loadCart, saveFavorites, loadFavorites } from './utils/storag
 
 // ===================================//
 // #region  ДАННЫЕ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
-
-const products = await fetchProducts();
+let products = [];
 const cart = loadCart();
 const favorites = loadFavorites();
 
@@ -38,7 +37,6 @@ const itemsPerPage = 9;
 let currentPage = 1;
 let totalPages = 1;
 
-console.table(products);
 // #endregion  ДАННЫЕ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
 
 // ===================================//
@@ -105,6 +103,21 @@ function renderCatalog() {
     catalogEmptyMessage.classList.add('hidden');
   }
   renderProducts(result, favorites);
+}
+
+async function initApp() {
+  try {
+    products = await fetchProducts();
+    console.table(products);
+
+    renderCart(products, cart);
+    updateHeaderCartCount(cart);
+    renderCatalog();
+  } catch (error) {
+    console.error(error);
+    catalogEmptyMessage.textContent = 'Не удалось загрузить товары. Попробуйте обновить страницу.';
+    catalogEmptyMessage.classList.remove('hidden');
+  }
 }
 
 // ===================================//
@@ -306,7 +319,7 @@ checkoutModal.elements.form.addEventListener('submit', (e) => {
   checkoutModal.elements.message.classList.add('hidden');
 
   if (result === true) {
-    console.log('Форма успешно отправлена!', orderState);
+    console.log('Форма успешно отправлена. Данные заказа:', orderState);
     checkoutModal.elements.message.textContent =
       'Заказ успешно оформлен. Мы свяжемся с вами по телефону.';
     checkoutModal.elements.message.classList.remove('hidden');
@@ -379,19 +392,5 @@ cartOverlay.addEventListener('click', () => {
 });
 
 // #endregion  СОБЫТИЯ
-
-async function initApp() {
-  try {
-    const products = await fetchProducts();
-
-    renderCart(products, cart);
-    updateHeaderCartCount(cart);
-    renderCatalog();
-  } catch (error) {
-    console.error(error);
-    catalogEmptyMessage.textContent = 'Не удалось загрузить товары. Попробуйте обновить страницу.';
-    catalogEmptyMessage.classList.remove('hidden');
-  }
-}
 
 initApp();
