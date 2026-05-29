@@ -146,6 +146,123 @@
   }
 }
 
-// .product-card:hover &__image {
-//   transform: scale(1.035);
-// }
+@media (width <= 1023px) {
+  .product-card {
+    gap: 16px;
+    padding: 16px;
+
+    &__image-wrapper {
+      min-height: 220px;
+    }
+
+    &__image {
+      height: 220px;
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+
+    &__footer {
+      gap: 10px;
+    }
+
+    &__button {
+      padding: 0 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (width <= 640px) {
+  .product-card {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 20px;
+
+    &:hover {
+      border-color: rgb(30 23 20 / 10%);
+      box-shadow: var(--shadow-card);
+      transform: none;
+    }
+
+    &:hover .product-card__image {
+      transform: none;
+    }
+
+    &__image-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    &__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    &__image-placeholder {
+      width: 70px;
+      height: 118px;
+      border-radius: 18px 18px 12px 12px;
+    }
+
+    &__meta {
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    &__title {
+      font-size: 23px;
+      line-height: 1.05;
+    }
+
+    &__description {
+      max-height: 2.9em;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    &__footer {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+    }
+
+    &__price {
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    &__actions {
+      justify-content: end;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    &__favorite-button {
+      width: 34px;
+      min-width: 34px;
+      height: 34px;
+      font-size: 20px;
+    }
+
+    &__button {
+      min-height: 34px;
+      max-width: none;
+      padding: 0 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+  }
+}

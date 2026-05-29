@@ -64,3 +64,37 @@
     font-size: 14px;
   }
 }
+
+@media (width <= 640px) {
+  .cart-item {
+    gap: 10px;
+    padding: 12px;
+    border-radius: 16px;
+
+    &__title {
+      font-size: 19px;
+    }
+
+    &__brand,
+    &__price {
+      font-size: 13px;
+    }
+
+    &__controls {
+      gap: 8px;
+    }
+
+    &__button {
+      width: 30px;
+      height: 30px;
+    }
+
+    &__summary {
+      gap: 10px;
+    }
+
+    &__remove-button {
+      font-size: 13px;
+    }
+  }
+}

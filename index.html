@@ -12,18 +12,30 @@
   <body class="page">
     <div class="page__content">
       <header class="header">
-        <a class="header__logo" href="#">Noir Essence</a>
+        <input class="header__menu-toggle" type="checkbox" id="header-menu" />
+
+        <div class="header__top">
+          <a class="header__logo" href="#">Noir Essence</a>
+
+          <div class="header__actions">
+            <button class="header__cart-button" type="button">
+              Корзина
+              <span class="header__cart-count">0</span>
+            </button>
+
+            <label class="header__menu-button" for="header-menu" aria-label="Открыть меню">
+              <span class="header__menu-line"></span>
+              <span class="header__menu-line"></span>
+              <span class="header__menu-line"></span>
+            </label>
+          </div>
+        </div>
 
         <nav class="header__nav" aria-label="Основная навигация">
           <a class="header__link" href="#catalog">Каталог</a>
           <a class="header__link" href="#about">О бренде</a>
           <a class="header__link" href="#contacts">Контакты</a>
         </nav>
-
-        <button class="header__cart-button" type="button">
-          Корзина
-          <span class="header__cart-count">0</span>
-        </button>
       </header>
 
       <main class="main">

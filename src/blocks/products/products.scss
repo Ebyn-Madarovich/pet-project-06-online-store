@@ -4,14 +4,16 @@
   gap: 22px;
 }
 
-@media (width <= 980px) {
+@media (width <= 1023px) {
   .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 
-@media (width <= 620px) {
+@media (width <= 640px) {
   .products {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
